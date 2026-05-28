@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Como Sair do Operacional — Brife</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,700;1,400;1,700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+
+:root {
+  --navy: #2D3DA9;
+  --navy-deep: #1a2470;
+  --lavender: #95A5F3;
+  --mint: #7EC8A0;
+  --mint-dark: #3aaa6e;
+  --bg: #f5f4f0;
+  --bg-dark: #0f1220;
+  --text: #0a0a0a;
+  --text-dim: rgba(10,10,10,0.5);
+  --text-dimmer: rgba(10,10,10,0.3);
+  --card: #eeecea;
+  --red: #d63c3c;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Ubuntu', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ===================== PROGRESS BAR ===================== */
+#progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: var(--navy);
+  z-index: 1000;
+  transition: width 0.1s;
+  width: 0%;
+}
+
+/* ===================== NAV ===================== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 64px;
+  background: rgba(245,244,240,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;
+  z-index: 999;
+}
+
+.nav-logo {
+  font-family: 'Ubuntu', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--text);
+  letter-spacing: 0.03em;
+}
+
+.nav-logo span { color: var(--navy); }
+
+.nav-cta {
+  background: var(--navy);
+  color: white;
+  font-family: 'Ubuntu', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 24px;
+  border-radius: 100px;
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  transition: background 0.2s;
+}
+
+.nav-cta:hover { background: var(--navy-deep); }
+
+/* ===================== COVER ===================== */
+.cover {
+  min-height: 100vh;
+  background: var(--bg-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 120px 80px 100px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.cover-glow {
+  position: absolute;
+  bottom: -200px; left: -100px;
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(45,61,169,0.4) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.cover-glow2 {
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(126,200,160,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.cover-tag {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mint);
+  margin-bottom: 32px;
+  position: relative;
+  z-index: 2;
+  font-weight: 400;
+}
+
+.cover-title {
+  font-family: 'Ubuntu', sans-serif;
+  font-size: clamp(52px, 7vw, 96px);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: white;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 16px;
+}
+
+.cover-title em {
+  font-style: italic;
+  color: var(--lavender);
+}
+
+.cover-subtitle {
+  font-family: 'Lora', serif;
+  font-size: clamp(20px, 2.5vw, 28px);
+  font-style: italic;
+  color: rgba(255,255,255,0.4);
+  position: relative;
+  z-index: 2;
+  margin-bottom: 80px;
+  font-weight: 400;
+}
+
+.cover-meta {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  position: relative;
+  z-index: 2;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.cover-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cover-meta-label {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.25);
+  font-weight: 400;
+}
+
+.cover-meta-value {
+  font-size: 15px;
+  color: rgba(255,255,255,0.7);
+  font-weight: 400;
+}
+
+/* ===================== ÍNDICE ===================== */
+.toc {
+  padding: 100px 80px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.section-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--navy);
+  font-weight: 700;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-eyebrow::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(0,0,0,0.1);
+}
+
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.toc-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.toc-item:hover { padding-left: 8px; }
+.toc-item:hover .toc-num { color: var(--navy); }
+
+.toc-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dimmer);
+  letter-spacing: 0.1em;
+  min-width: 28px;
+  transition: color 0.2s;
+}
+
+.toc-title {
+  font-size: 18px;
+  font-weight: 400;
+  flex: 1;
+}
+
+.toc-title strong { font-weight: 700; }
+
+.toc-arrow {
+  font-size: 16px;
+  color: var(--text-dimmer);
+  transition: transform 0.2s;
+}
+
+.toc-item:hover .toc-arrow { transform: translateX(4px); color: var(--navy); }
+
+/* ===================== CHAPTER WRAPPER ===================== */
+.chapter {
+  padding: 100px 80px;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.chapter + .chapter {
+  padding-top: 0;
+}
+
+.chapter-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(0,0,0,0.08);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ===================== CHAPTER HEADER ===================== */
+.ch-header {
+  margin-bottom: 60px;
+}
+
+.ch-num {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--navy);
+  font-weight: 700;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ch-num::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--navy);
+  opacity: 0.3;
+}
+
+.ch-title {
+  font-family: 'Ubuntu', sans-serif;
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 700;
+  line-height: 1.0;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+
+.ch-title em {
+  font-style: italic;
+  color: var(--navy);
+}
+
+.ch-title .mint { color: var(--mint-dark); }
+.ch-title .red { color: var(--red); }
+
+.ch-lead {
+  font-family: 'Lora', serif;
+  font-size: 20px;
+  line-height: 1.7;
+  color: var(--text-dim);
+  font-style: italic;
+  border-left: 3px solid var(--navy);
+  padding-left: 24px;
+  margin-top: 32px;
+}
+
+/* ===================== BODY TEXT ===================== */
+.ch-body {
+  font-size: 17px;
+  line-height: 1.8;
+  color: rgba(10,10,10,0.72);
+}
+
+.ch-body p { margin-bottom: 24px; }
+
+.ch-body strong {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ch-body em {
+  font-style: italic;
+  color: var(--navy);
+}
+
+/* ===================== CALLOUT ===================== */
+.callout {
+  background: var(--navy);
+  color: white;
+  padding: 40px 48px;
+  border-radius: 16px;
+  margin: 48px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.callout::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 50%;
+}
+
+.callout-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lavender);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.callout-text {
+  font-family: 'Lora', serif;
+  font-size: 22px;
+  line-height: 1.5;
+  font-style: italic;
+  color: white;
+}
+
+.callout-text strong {
+  font-style: normal;
+  color: var(--mint);
+}
+
+/* ===================== STAT BLOCK ===================== */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 48px 0;
+}
+
+.stat-box {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 32px 24px;
+  border-top: 3px solid var(--navy);
+}
+
+.stat-box.mint-top { border-top-color: var(--mint-dark); }
+.stat-box.red-top { border-top-color: var(--red); }
+
+.stat-num {
+  font-family: 'Ubuntu', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--navy);
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+
+.stat-box.mint-top .stat-num { color: var(--mint-dark); }
+.stat-box.red-top .stat-num { color: var(--red); }
+
+.stat-desc {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+/* ===================== LIST ===================== */
+.ch-list {
+  list-style: none;
+  margin: 32px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ch-list li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(10,10,10,0.72);
+}
+
+.ch-list li::before {
+  content: '→';
+  color: var(--navy);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ch-list.red li::before { color: var(--red); content: '✕'; }
+.ch-list.mint li::before { color: var(--mint-dark); content: '✓'; }
+
+/* ===================== SCENARIO BOX ===================== */
+.scenario {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 40px;
+  margin: 40px 0;
+  border-left: 4px solid var(--red);
+}
+
+.scenario.good { border-left-color: var(--mint-dark); }
+
+.scenario-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--red);
+  margin-bottom: 16px;
+}
+
+.scenario.good .scenario-label { color: var(--mint-dark); }
+
+.scenario-text {
+  font-family: 'Lora', serif;
+  font-size: 18px;
+  line-height: 1.7;
+  font-style: italic;
+  color: var(--text-dim);
+}
+
+.scenario-text strong {
+  font-style: normal;
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ===================== CALC BOX ===================== */
+.calc-box {
+  background: #1a1a2e;
+  border-radius: 16px;
+  padding: 48px;
+  margin: 48px 0;
+  color: white;
+}
+
+.calc-title {
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--lavender);
+  font-weight: 700;
+  margin-bottom: 32px;
+}
+
+.calc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  font-size: 16px;
+  color: rgba(255,255,255,0.6);
+}
+
+.calc-row:last-child { border-bottom: none; }
+.calc-row .label { font-weight: 400; }
+.calc-row .value { font-weight: 700; color: white; }
+.calc-row.total { margin-top: 8px; }
+.calc-row.total .label { color: white; font-weight: 700; font-size: 18px; }
+.calc-row.total .value { color: var(--mint); font-size: 24px; }
+
+/* ===================== COMPARE TABLE ===================== */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 40px 0;
+  font-size: 15px;
+}
+
+.compare-table th {
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 700;
+  border-bottom: 2px solid rgba(0,0,0,0.1);
+}
+
+.compare-table th:first-child { color: var(--text-dim); }
+.compare-table th:nth-child(2) { color: var(--red); }
+.compare-table th:nth-child(3) { color: var(--mint-dark); }
+
+.compare-table td {
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  color: var(--text-dim);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.compare-table td:first-child { font-weight: 600; color: var(--text); }
+.compare-table td:nth-child(2) { color: rgba(214,60,60,0.7); }
+.compare-table td:nth-child(3) { color: var(--mint-dark); font-weight: 500; }
+
+.compare-table tr:last-child td { border-bottom: none; }
+
+/* ===================== FEATURE GRID ===================== */
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 48px 0;
+}
+
+.feature-card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 32px;
+  border-top: 3px solid var(--navy);
+  transition: transform 0.2s;
+}
+
+.feature-card:hover { transform: translateY(-2px); }
+
+.feature-icon {
+  font-size: 28px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.feature-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.feature-desc {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* ===================== PAIN MAP ===================== */
+.pain-map {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 48px 0;
+}
+
+.pain-row {
+  display: grid;
+  grid-template-columns: 1fr 40px 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.pain-before {
+  background: rgba(214,60,60,0.06);
+  border: 1px solid rgba(214,60,60,0.15);
+  border-radius: 10px;
+  padding: 18px 20px;
+  font-size: 14px;
+  color: rgba(214,60,60,0.8);
+  line-height: 1.4;
+}
+
+.pain-after {
+  background: rgba(58,170,110,0.06);
+  border: 1px solid rgba(58,170,110,0.2);
+  border-radius: 10px;
+  padding: 18px 20px;
+  font-size: 14px;
+  color: var(--mint-dark);
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.pain-arrow {
+  text-align: center;
+  font-size: 18px;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.pain-map-header {
+  display: grid;
+  grid-template-columns: 1fr 40px 1fr;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.pain-map-header span {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 0 4px;
+}
+
+.pain-map-header span:first-child { color: var(--red); }
+.pain-map-header span:last-child { color: var(--mint-dark); }
+
+/* ===================== CTA FINAL ===================== */
+.cta-section {
+  background: var(--navy);
+  padding: 120px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: -200px; left: 50%;
+  transform: translateX(-50%);
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(149,165,243,0.15) 0%, transparent 70%);
+}
+
+.cta-section::after {
+  content: '';
+  position: absolute;
+  bottom: -200px; right: -100px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(126,200,160,0.1) 0%, transparent 70%);
+}
+
+.cta-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mint);
+  font-weight: 700;
+  margin-bottom: 32px;
+  position: relative;
+  z-index: 2;
+}
+
+.cta-title {
+  font-family: 'Ubuntu', sans-serif;
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: white;
+  margin-bottom: 32px;
+  position: relative;
+  z-index: 2;
+}
+
+.cta-title em {
+  font-style: italic;
+  color: var(--lavender);
+}
+
+.cta-sub {
+  font-family: 'Lora', serif;
+  font-size: 20px;
+  font-style: italic;
+  color: rgba(255,255,255,0.5);
+  max-width: 600px;
+  margin: 0 auto 60px;
+  line-height: 1.6;
+  position: relative;
+  z-index: 2;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  color: var(--navy);
+  font-family: 'Ubuntu', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 22px 52px;
+  border-radius: 100px;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: all 0.2s;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.cta-btn:hover {
+  background: var(--mint);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.cta-micros {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  margin-top: 32px;
+  position: relative;
+  z-index: 2;
+}
+
+.cta-micro {
+  font-size: 13px;
+  color: rgba(255,255,255,0.35);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cta-micro::before {
+  content: '✓';
+  color: var(--mint);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ===================== FOOTER ===================== */
+footer {
+  background: var(--bg-dark);
+  padding: 48px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-logo {
+  font-family: 'Ubuntu', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: white;
+}
+
+.footer-logo span { color: var(--mint); }
+
+.footer-text {
+  font-size: 13px;
+  color: rgba(255,255,255,0.2);
+}
+
+/* ===================== SCROLL ANIMATION ===================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 768px) {
+  nav { padding: 0 24px; }
+  .cover { padding: 100px 24px 60px; }
+  .toc, .chapter { padding: 60px 24px; }
+  .stat-row { grid-template-columns: 1fr; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .pain-row { grid-template-columns: 1fr; }
+  .pain-arrow { display: none; }
+  .cta-section { padding: 80px 24px; }
+  .cta-micros { flex-direction: column; align-items: center; gap: 12px; }
+  footer { flex-direction: column; gap: 16px; padding: 40px 24px; }
+  .compare-table { font-size: 13px; }
+  .compare-table td, .compare-table th { padding: 12px; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav>
+  <div class="nav-logo">Brife<span>.</span></div>
+  <a href="#cta" class="nav-cta">Ativar meu Copiloto →</a>
+</nav>
+
+<!-- ==================== COVER ==================== -->
+<section class="cover">
+  <div class="cover-grid"></div>
+  <div class="cover-glow"></div>
+  <div class="cover-glow2"></div>
+  <div class="cover-tag">E-book · Gestão &amp; Operação</div>
+  <h1 class="cover-title">
+    Como sair<br>do <em>operacional</em><br>e parar de ser<br>o gargalo da<br>própria empresa.
+  </h1>
+  <p class="cover-subtitle">Um guia direto para donos de agência, social medias e freelancers que cresceram — mas ainda resolvem tudo.</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Tempo de leitura</span>
+      <span class="cover-meta-value">~18 minutos</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Capítulos</span>
+      <span class="cover-meta-value">6 capítulos</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Publicado por</span>
+      <span class="cover-meta-value">Brife · 2025</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ÍNDICE ==================== -->
+<section class="toc">
+  <div class="section-eyebrow">Índice</div>
+  <div class="toc-list">
+    <a class="toc-item" href="#cap1">
+      <span class="toc-num">01</span>
+      <span class="toc-title">O <strong>diagnóstico</strong> que ninguém quer ouvir</span>
+      <span class="toc-arrow">→</span>
+    </a>
+    <a class="toc-item" href="#cap2">
+      <span class="toc-num">02</span>
+      <span class="toc-title">Os <strong>5 gargalos</strong> que travam toda agência</span>
+      <span class="toc-arrow">→</span>
+    </a>
+    <a class="toc-item" href="#cap3">
+      <span class="toc-num">03</span>
+      <span class="toc-title">O <strong>custo real</strong> de não ter sistema</span>
+      <span class="toc-arrow">→</span>
+    </a>
+    <a class="toc-item" href="#cap4">
+      <span class="toc-num">04</span>
+      <span class="toc-title">A <strong>ilusão</strong> das ferramentas de IA isoladas</span>
+      <span class="toc-arrow">→</span>
+    </a>
+    <a class="toc-item" href="#cap5">
+      <span class="toc-num">05</span>
+      <span class="toc-title">O que significa <strong>operar com sistema</strong> de verdade</span>
+      <span class="toc-arrow">→</span>
+    </a>
+    <a class="toc-item" href="#cap6">
+      <span class="toc-num">06</span>
+      <span class="toc-title">Como o <strong>Brife</strong> resolve cada ponto</span>
+      <span class="toc-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<div class="chapter-divider"></div>
+
+<!-- ==================== CAP 1 ==================== -->
+<section class="chapter reveal" id="cap1">
+  <div class="ch-header">
+    <div class="ch-num">Capítulo 01</div>
+    <h2 class="ch-title">O diagnóstico<br>que ninguém<br>quer <em>ouvir.</em></h2>
+    <p class="ch-lead">Você não está sobrecarregado porque é desorganizado. Você está sobrecarregado porque construiu uma empresa que depende de você para funcionar.</p>
+  </div>
+
+  <div class="ch-body">
+    <p>Você começou sozinho. Atendia cliente, criava, entregava, cobrava. Fazia sentido que tudo passasse por você — porque era só você. Mas a empresa cresceu. Vieram colaboradores, mais clientes, mais projetos. E em algum momento, sem você perceber, a empresa cresceu ao redor de você — não <em>além</em> de você.</p>
+
+    <p>O problema não é falta de esforço. É arquitetura. Você construiu uma operação onde <strong>cada decisão precisa de você</strong>, onde cada aprovação trava sem sua presença, onde o time não sabe o próximo passo sem perguntar. Isso tem um nome: dependência operacional.</p>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">Dado de mercado</div>
+    <div class="callout-text">"<strong>71% dos donos de agências digitais</strong> trabalham mais de 50 horas por semana — mesmo aqueles que faturam acima de R$80 mil mensais. O crescimento de receita não se traduziu em crescimento de liberdade."</div>
+  </div>
+
+  <div class="ch-body">
+    <p>Isso explica por que você abriu essa página. Não é cansaço passageiro. É um padrão estrutural que vai se repetir enquanto a arquitetura da sua operação não mudar.</p>
+    <p>A boa notícia: o problema tem diagnóstico claro. E quando o diagnóstico é claro, a solução fica mais próxima.</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-box red-top">
+      <div class="stat-num">71%</div>
+      <div class="stat-desc">dos donos de agência trabalham mais de 50h/semana mesmo depois de crescer</div>
+    </div>
+    <div class="stat-box red-top">
+      <div class="stat-num">3,2×</div>
+      <div class="stat-desc">mais tempo gasto em tarefas operacionais do que em decisões estratégicas</div>
+    </div>
+    <div class="stat-box red-top">
+      <div class="stat-num">68%</div>
+      <div class="stat-desc">das agências que não escalam apontam o próprio dono como principal gargalo</div>
+    </div>
+  </div>
+
+  <div class="ch-body">
+    <p>Esses números não são acidente. São consequência direta de um modelo operacional que coloca o dono no centro de todas as decisões. Enquanto isso não mudar, <strong>contratar mais gente não resolve</strong> — só cria mais pontos de dependência.</p>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-label">Cena real · Todo dia</div>
+    <div class="scenario-text">"São 19h. Você terminou a última reunião do dia. Antes de fechar o computador, você abre as mensagens: <strong>sete aprovações pendentes, três dúvidas do time, dois clientes esperando retorno, uma proposta para enviar.</strong> Você vai resolver tudo agora — porque amanhã tem mais."</div>
+  </div>
+
+  <div class="ch-body">
+    <p>Reconhece esse padrão? Ele não vai desaparecer com mais horas de trabalho. Vai desaparecer quando o sistema souber funcionar sem você no centro.</p>
+  </div>
+</section>
+
+<div class="chapter-divider"></div>
+
+<!-- ==================== CAP 2 ==================== -->
+<section class="chapter reveal" id="cap2">
+  <div class="ch-header">
+    <div class="ch-num">Capítulo 02</div>
+    <h2 class="ch-title">Os 5 gargalos<br>que travam<br><span class="red">toda agência.</span></h2>
+    <p class="ch-lead">Depois de observar centenas de operações, os gargalos se repetem. Não importa o tamanho da agência, o nicho ou a quantidade de colaboradores — os mesmos 5 pontos aparecem sempre.</p>
+  </div>
+
+  <div class="ch-body">
+    <p>Cada gargalo parece um problema isolado. Mas todos têm a mesma raiz: <strong>processos que dependem de uma pessoa para acontecer</strong>, em vez de sistemas que funcionam independentemente.</p>
+  </div>
+
+  <ul class="ch-list red">
+    <li><strong>Gargalo 1 — A aprovação que passa por você:</strong> Todo post, toda proposta, toda resposta de cliente aguarda sua validação. Enquanto você não olha, nada anda. O time aprendeu a esperar.</li>
+    <li><strong>Gargalo 2 — A reunião que não vira ação:</strong> Você sai da call com tudo claro na cabeça. Mas o time saiu sem saber exatamente o que fazer, quem faz o quê e até quando. Três dias depois, você pergunta e a tarefa ainda não começou.</li>
+    <li><strong>Gargalo 3 — A visibilidade que só você tem:</strong> Você é o único que sabe o status real de cada cliente. Para saber se um projeto está no prazo, você precisa perguntar. Para saber se um cliente está satisfeito, você precisa ligar.</li>
+    <li><strong>Gargalo 4 — As ferramentas que não conversam:</strong> Projeto em um lugar, cliente em outro, atendimento em outro, financeiro em planilha. Você vive fazendo ponte entre sistemas. A informação existe, mas está fragmentada.</li>
+    <li><strong>Gargalo 5 — O lead que esfria sem sistema:</strong> Um lead novo entra. Você responde quando dá. Não tem fluxo definido, não tem acompanhamento automático, não tem contexto registrado. Metade dos leads some antes de virar oportunidade real.</li>
+  </ul>
+
+  <div class="callout">
+    <div class="callout-label">Reflexão</div>
+    <div class="callout-text">Quantos desses 5 você reconheceu na sua operação agora mesmo? <strong>Se foram 3 ou mais, sua empresa está funcionando apesar de você — não com você.</strong> E isso tem um custo muito maior do que parece.</div>
+  </div>
+
+  <div class="ch-body">
+    <p>A pergunta certa não é "por que meu time não executa?". A pergunta certa é: <strong>"que sistema eu dei para eles executarem sem precisar de mim?"</strong></p>
+    <p>Na maioria das agências, a resposta honesta é: nenhum.</p>
+  </div>
+</section>
+
+<div class="chapter-divider"></div>
+
+<!-- ==================== CAP 3 ==================== -->
+<section class="chapter reveal" id="cap3">
+  <div class="ch-header">
+    <div class="ch-num">Capítulo 03</div>
+    <h2 class="ch-title">O custo <em>real</em><br>de não ter<br><span class="red">sistema.</span></h2>
+    <p class="ch-lead">Não ter sistema não é neutro. Cada processo manual, cada aprovação que trava, cada ferramenta desconectada tem um preço — em tempo, em dinheiro, em clientes perdidos.</p>
+  </div>
+
+  <div class="ch-body">
+    <p>O problema com custos operacionais é que eles são invisíveis. Você não recebe uma fatura mensal com o valor do tempo desperdiçado. Mas ele existe — e é muito maior do que parece.</p>
+  </div>
+
+  <div class="calc-box">
+    <div class="calc-title">Calculadora de custo invisível · Por mês</div>
+    <div class="calc-row">
+      <span class="label">Aprovações manuais (10/dia × 8min × 22 dias)</span>
+      <span class="value">~29h</span>
+    </div>
+    <div class="calc-row">
+      <span class="label">Reuniões sem resultado claro (retrabalho)</span>
+      <span class="value">~12h</span>
+    </div>
+    <div class="calc-row">
+      <span class="label">Busca de informação entre ferramentas</span>
+      <span class="value">~8h</span>
+    </div>
+    <div class="calc-row">
+      <span class="label">Cobranças de status e alinhamentos</span>
+      <span class="value">~10h</span>
+    </div>
+    <div class="calc-row">
+      <span class="label">Leads sem follow-up perdidos</span>
+      <span class="value">~6h</span>
+    </div>
+    <div class="calc-row total">
+      <span class="label">Total de horas desperdiçadas por mês</span>
+      <span class="value">65 horas</span>
+    </div>
+  </div>
+
+  <div class="ch-body">
+    <p>65 horas. Isso é quase <strong>8 dias de trabalho inteiro</strong> por mês gastos em operacional puro — tempo que poderia estar sendo usado para fechar novos clientes, desenvolver o produto, liderar o time ou simplesmente descansar.</p>
+    <p>Mas o custo não é só de tempo. Tem custo financeiro direto.</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-box red-top">
+      <div class="stat-num">R$4.200</div>
+      <div class="stat-desc">Custo médio mensal de 4+ ferramentas que fazem a mesma coisa de forma separada</div>
+    </div>
+    <div class="stat-box red-top">
+      <div class="stat-num">34%</div>
+      <div class="stat-desc">dos churns em agências acontecem por falta de comunicação e visibilidade — não por qualidade técnica</div>
+    </div>
+    <div class="stat-box red-top">
+      <div class="stat-num">2 em 5</div>
+      <div class="stat-desc">leads quentes perdem o interesse quando a resposta demora mais de 1 hora</div>
+    </div>
+  </div>
+
+  <div class="ch-body">
+    <p>O dado do churn é o mais doloroso. Seu cliente não vai embora porque o trabalho é ruim. Ele vai embora porque <strong>não se sente visto, atualizado e seguro</strong>. Ele some em silêncio — e você descobre quando já é tarde demais.</p>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-label">O que acontece quando você tira 3 dias</div>
+    <div class="scenario-text">"Você saiu de férias. No terceiro dia, o celular começa. <strong>Uma aprovação travou. Um cliente ligou três vezes. Uma proposta foi mandada com erro.</strong> O time tomou a decisão errada porque não tinha contexto. Você volta do descanso mais cansado do que foi."</div>
+  </div>
+
+  <div class="ch-body">
+    <p>Isso não é problema de time ruim. É evidência de que o sistema não funciona sem você. E um sistema que não funciona sem uma pessoa <strong>não é um sistema — é uma dependência.</strong></p>
+  </div>
+</section>
+
+<div class="chapter-divider"></div>
+
+<!-- ==================== CAP 4 ==================== -->
+<section class="chapter reveal" id="cap4">
+  <div class="ch-header">
+    <div class="ch-num">Capítulo 04</div>
+    <h2 class="ch-title">A ilusão das<br>ferramentas de<br><em>IA isoladas.</em></h2>
+    <p class="ch-lead">Você já usa ChatGPT. Talvez até Claude. Talvez Gemini. Mas se cada ferramenta existe num universo separado — sem contexto da sua operação, sem memória dos seus clientes, sem acesso aos seus processos — você só tem um digitador muito rápido.</p>
+  </div>
+
+  <div class="ch-body">
+    <p>A promessa da IA é enorme. E ela é real — mas só quando a IA está <strong>integrada ao seu sistema operacional</strong>, não quando é mais um app aberto em outra aba.</p>
+    <p>Pense assim: você contratou um funcionário brilhante. Mas não deu a ele acesso ao CRM, não apresentou os clientes, não explicou os processos, não conectou às conversas do time. Ele responde perguntas genéricas, mas não <em>conhece</em> a sua empresa. Isso é o ChatGPT hoje na maioria das operações.</p>
+  </div>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>O que você precisa</th>
+        <th>IA isolada (ChatGPT, etc)</th>
+        <th>Copiloto integrado (Brife)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Transcrever reunião e criar tarefas</td>
+        <td>Transcreve, mas você copia e cola em outro lugar</td>
+        <td>Transcreve, cria e distribui automaticamente</td>
+      </tr>
+      <tr>
+        <td>Responder cliente com contexto</td>
+        <td>Resposta genérica sem histórico do cliente</td>
+        <td>Responde com histórico completo integrado</td>
+      </tr>
+      <tr>
+        <td>Gerar relatório de status</td>
+        <td>Você precisa alimentar manualmente</td>
+        <td>Puxa dos dados reais da operação</td>
+      </tr>
+      <tr>
+        <td>Sugerir abordagem de lead</td>
+        <td>Sugere algo genérico sem ver o perfil real</td>
+        <td>Analisa o CRM e sugere baseado em dados reais</td>
+      </tr>
+      <tr>
+        <td>Aprovar conteúdo do cliente</td>
+        <td>Não existe esse fluxo</td>
+        <td>Kanban com visualização e aprovação integrados</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="ch-body">
+    <p>A diferença não é de inteligência. É de <strong>contexto e integração</strong>. Uma IA sem contexto é uma ferramenta. Uma IA dentro do seu sistema operacional é um colaborador.</p>
+    <p>E colaborador que conhece sua operação, seus clientes, seus processos — esse é o único que realmente tira você do operacional.</p>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">A pergunta que separa ferramenta de sistema</div>
+    <div class="callout-text">Sua IA sabe <strong>quem são seus clientes ativos?</strong> Sabe o que foi decidido na última reunião? Sabe quais tarefas estão atrasadas? Se a resposta for não — você tem uma ferramenta, não um sistema.</div>
+  </div>
+</section>
+
+<div class="chapter-divider"></div>
+
+<!-- ==================== CAP 5 ==================== -->
+<section class="chapter reveal" id="cap5">
+  <div class="ch-header">
+    <div class="ch-num">Capítulo 05</div>
+    <h2 class="ch-title">O que significa<br>operar com<br><span class="mint">sistema de verdade.</span></h2>
+    <p class="ch-lead">Sistema não é ter muitas ferramentas. Sistema é ter processos que funcionam de forma previsível, com ou sem você presente.</p>
+  </div>
+
+  <div class="ch-body">
+    <p>Existe uma frase que resume tudo: <strong>"Se sua empresa para quando você para, você não tem uma empresa — você tem um emprego."</strong> É dura. Mas é precisa.</p>
+    <p>Operar com sistema de verdade significa que cada parte do seu negócio tem um fluxo definido, um responsável claro e uma ferramenta que suporta a execução sem precisar de você no meio do caminho.</p>
+    <p>Na prática, isso significa cinco coisas:</p>
+  </div>
+
+  <ul class="ch-list mint">
+    <li><strong>Decisões delegadas com contexto:</strong> Seu time não precisa te perguntar porque tem as informações certas na hora certa. O sistema entrega contexto automaticamente.</li>
+    <li><strong>Reunião que vira ação sozinha:</strong> Tudo que foi decidido em call vira tarefa com responsável e prazo — sem você precisar montar nada depois.</li>
+    <li><strong>Cliente com visibilidade própria:</strong> Seu cliente consegue ver o andamento do projeto, aprovar conteúdo e entender o status sem te ligar. Isso reduz ansiedade e churn.</li>
+    <li><strong>Lead com fluxo automático:</strong> Quando um lead entra, o sistema já sabe o que fazer com ele — qualifica, registra, sugere abordagem e acompanha até virar oportunidade.</li>
+    <li><strong>IA que conhece sua operação:</strong> A inteligência artificial não é uma aba separada. Ela vive dentro do sistema, com acesso a clientes, tarefas, reuniões e histórico — e age com base nisso.</li>
+  </ul>
+
+  <div class="scenario good">
+    <div class="scenario-label">Como parece quando funciona</div>
+    <div class="scenario-text">"Você sai de uma reunião com um novo cliente. Enquanto fecha o computador, <strong>o Copiloto já transcreveu a call, criou as tarefas, distribuiu para o time e registrou no CRM.</strong> Você não precisa fazer mais nada — exceto aparecer para o que importa."</div>
+  </div>
+
+  <div class="ch-body">
+    <p>Esse não é um sonho distante. É o que acontece quando IA, processos e plataforma estão integrados de verdade. E é exatamente o que o Brife foi construído para entregar.</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-box">
+      <div class="stat-num">−40%</div>
+      <div class="stat-desc">Redução média no tempo gasto em tarefas operacionais com sistema integrado</div>
+    </div>
+    <div class="stat-box mint-top">
+      <div class="stat-num">3×</div>
+      <div class="stat-desc">Mais velocidade nas entregas sem precisar contratar mais pessoas</div>
+    </div>
+    <div class="stat-box mint-top">
+      <div class="stat-num">−60%</div>
+      <div class="stat-desc">Redução no custo de stack de ferramentas ao centralizar em uma plataforma</div>
+    </div>
+  </div>
+</section>
+
+<div class="chapter-divider"></div>
+
+<!-- ==================== CAP 6 ==================== -->
+<section class="chapter reveal" id="cap6">
+  <div class="ch-header">
+    <div class="ch-num">Capítulo 06</div>
+    <h2 class="ch-title">Como o <em>Brife</em><br>resolve cada<br><span class="mint">ponto.</span></h2>
+    <p class="ch-lead">Cada gargalo que você identificou nos capítulos anteriores tem uma solução direta no Brife. Não é coincidência — a plataforma foi construída a partir desses problemas reais.</p>
+  </div>
+
+  <div class="ch-body">
+    <p>O Brife não é mais uma ferramenta de gestão. É um sistema operacional completo com um Copiloto de IA no centro — que conhece sua operação, age sobre ela e aprende com ela.</p>
+    <p>Aqui está o mapa direto: cada problema dos capítulos anteriores e como o Brife o resolve.</p>
+  </div>
+
+  <div class="pain-map">
+    <div class="pain-map-header">
+      <span>Antes (sem sistema)</span>
+      <span></span>
+      <span>Com o Brife</span>
+    </div>
+    <div class="pain-row">
+      <div class="pain-before">Aprovações travam esperando você</div>
+      <div class="pain-arrow">→</div>
+      <div class="pain-after">Kanban com fluxo de aprovação direto pelo cliente</div>
+    </div>
+    <div class="pain-row">
+      <div class="pain-before">Reunião sem ata, time sem saber o que fazer</div>
+      <div class="pain-arrow">→</div>
+      <div class="pain-after">Copiloto transcreve e distribui tarefas automaticamente</div>
+    </div>
+    <div class="pain-row">
+      <div class="pain-before">Visibilidade só existe quando você pergunta</div>
+      <div class="pain-arrow">→</div>
+      <div class="pain-after">Dashboards e BI em tempo real para você e o cliente</div>
+    </div>
+    <div class="pain-row">
+      <div class="pain-before">4+ ferramentas que não se falam</div>
+      <div class="pain-arrow">→</div>
+      <div class="pain-after">CRM, projetos, financeiro, IA — tudo integrado em 1</div>
+    </div>
+    <div class="pain-row">
+      <div class="pain-before">Lead esfria sem follow-up automático</div>
+      <div class="pain-arrow">→</div>
+      <div class="pain-after">IA analisa perfil e sugere abordagem no CRM</div>
+    </div>
+    <div class="pain-row">
+      <div class="pain-before">IA genérica sem contexto da sua operação</div>
+      <div class="pain-arrow">→</div>
+      <div class="pain-after">Agentes especializados que conhecem seu negócio</div>
+    </div>
+  </div>
+
+  <div class="ch-body">
+    <p>O diferencial do Brife não está em uma funcionalidade isolada. Está na <strong>integração entre todas elas</strong> — e no Copiloto de IA que vive no centro dessa integração, com contexto completo da sua operação.</p>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <span class="feature-icon">🤖</span>
+      <div class="feature-title">Agentes de IA especializados</div>
+      <div class="feature-desc">Monte um time de agentes — cada um com uma função específica. Atendimento, prospecção, organização de pauta. Cada um age de forma independente. O Brife gerencia todos.</div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">📋</span>
+      <div class="feature-title">Kanban com aprovação do cliente</div>
+      <div class="feature-desc">Seu cliente acessa, visualiza e aprova diretamente na plataforma. Sem print no WhatsApp, sem e-mail, sem retrabalho. Fluxo completo de produção e entrega em um lugar.</div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🎙️</span>
+      <div class="feature-title">Reuniões com IA integrada</div>
+      <div class="feature-desc">O Copiloto transcreve, identifica decisões e distribui tarefas automaticamente. Você sai da call com tudo resolvido — sem montar mais nada depois.</div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">📊</span>
+      <div class="feature-title">CRM com Copiloto inteligente</div>
+      <div class="feature-desc">Leads caem direto no CRM. A IA analisa o perfil, sugere a abordagem e rastreia cada oportunidade. Menos achismo, mais conversão.</div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">💰</span>
+      <div class="feature-title">Financeiro integrado</div>
+      <div class="feature-desc">Entradas, saídas, DRE e metas dentro da mesma plataforma. Sem planilha, sem reconciliação manual. O Copiloto gera insights financeiros em linguagem natural.</div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">📡</span>
+      <div class="feature-title">Omnichannel centralizado</div>
+      <div class="feature-desc">WhatsApp, e-mail, chat — todos os canais em um lugar. O Copiloto responde com contexto completo do cliente, 24 horas por dia.</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">A diferença que muda tudo</div>
+    <div class="callout-text">O Brife não é uma ferramenta de IA. É o sistema operacional da sua empresa — com IA vivendo dentro de cada processo. <strong>Isso é o que separa ter IA de operar com IA.</strong></div>
+  </div>
+</section>
+
+<!-- ==================== CTA ==================== -->
+<section class="cta-section" id="cta">
+  <div class="cta-eyebrow">Próximo passo</div>
+  <h2 class="cta-title">Sua empresa<br>pronta pro<br><em>próximo nível.</em></h2>
+  <p class="cta-sub">Preencha o formulário. A gente entra em contato e mostra o Brife funcionando no seu contexto — sem compromisso.</p>
+  <a href="#" class="cta-btn">Ativar meu Copiloto →</a>
+  <div class="cta-micros">
+    <span class="cta-micro">Sem compromisso</span>
+    <span class="cta-micro">Resposta em até 5 minutos</span>
+    <span class="cta-micro">Onboard no seu contexto</span>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Brife<span>.</span></div>
+  <div class="footer-text">© 2025 Brife · Todos os direitos reservados</div>
+</footer>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = (scrollTop / docHeight) * 100;
+  document.getElementById('progress-bar').style.width = progress + '%';
+});
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.08 });
+
+reveals.forEach(el => observer.observe(el));
+
+// TOC smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
